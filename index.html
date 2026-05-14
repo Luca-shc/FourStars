@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FourStars - Battle Arena</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- Main Menu -->
+        <div id="mainMenu" class="menu">
+            <div class="menu-content">
+                <h1>⭐ FOURSTARS ⭐</h1>
+                <p class="subtitle">Battle Arena Game</p>
+                <button id="playBtn" class="btn-primary">PLAY</button>
+                <button id="settingsBtn" class="btn-secondary">SETTINGS</button>
+            </div>
+        </div>
+        
+        <!-- Character Selection -->
+        <div id="characterSelect" class="menu hidden">
+            <div class="menu-content">
+                <h2>SELECT YOUR BRAWLER</h2>
+                <div id="brawlerGrid" class="brawler-grid"></div>
+                <button id="backBtn" class="btn-secondary">BACK</button>
+            </div>
+        </div>
+        
+        <!-- Game HUD -->
+        <div id="gameHUD" class="hud hidden">
+            <div class="hud-top">
+                <div class="player-info">
+                    <span id="playerName">Player</span>
+                    <div class="health-bar">
+                        <div id="healthBar" class="health-fill"></div>
+                    </div>
+                    <span id="playerHealth">100/100</span>
+                </div>
+                <div class="score-info">
+                    <div class="score-item">Level: <span id="playerLevel">1</span></div>
+                    <div class="score-item">Score: <span id="playerScore">0</span></div>
+                </div>
+            </div>
+            
+            <div class="hud-bottom">
+                <div class="ability-info">
+                    <span id="abilityName">Ability</span>
+                    <div class="cooldown-bar">
+                        <div id="cooldownBar" class="cooldown-fill"></div>
+                    </div>
+                </div>
+                <div class="controls-info">
+                    <span>WASD/Arrows: Move | Click/Space: Attack | E: Ability</span>
+                </div>
+            </div>
+            
+            <div class="enemy-list">
+                <h3>Opponents</h3>
+                <div id="enemyList"></div>
+            </div>
+        </div>
+        
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="menu hidden">
+            <div class="menu-content">
+                <h2 id="gameOverTitle">GAME OVER</h2>
+                <div class="game-stats">
+                    <div class="stat">Final Score: <span id="finalScore">0</span></div>
+                    <div class="stat">Level Reached: <span id="finalLevel">1</span></div>
+                    <div class="stat">Enemies Defeated: <span id="enemiesDefeated">0</span></div>
+                    <div class="stat">Time Survived: <span id="timeSurvived">0s</span></div>
+                </div>
+                <button id="restartBtn" class="btn-primary">PLAY AGAIN</button>
+                <button id="menuBtn" class="btn-secondary">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/brawler.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
